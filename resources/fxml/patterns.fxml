@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?><?import javafx.scene.control.*?>
+<VBox xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.PatternController" spacing="18" styleClass="page">
+ <Label text="Aturan yang bisa dijelaskan" styleClass="hero-title"/>
+ <Label text="Setiap kategori memiliki Regex, bobot, dan automata sendiri. Ini aturan awal, bukan daftar lengkap indikator penipuan." wrapText="true" styleClass="muted"/>
+ <FlowPane hgap="8" vgap="8"><Button text="Tambah Pola" onAction="#add" styleClass="primary"/><Button text="Edit" onAction="#edit"/><Button text="Hapus" onAction="#delete"/><Button text="Aktif / Nonaktif" onAction="#toggle"/><Button text="Uji Pola" onAction="#test"/><Button text="Preview Automata" onAction="#preview"/><Button text="Reset Pola Bawaan" onAction="#defaults"/></FlowPane>
+ <TableView fx:id="patterns" VBox.vgrow="ALWAYS"/>
+ <Label fx:id="description" text="Pilih kategori untuk melihat deskripsi." wrapText="true" styleClass="muted"/>
+ <VBox spacing="10" styleClass="card"><Label fx:id="configLabel" wrapText="true"/><Button text="Konfigurasi Threshold" onAction="#configure"/><Label text="Bobot dapat diubah melalui Edit. Riwayat mempertahankan skor saat analisis dilakukan." wrapText="true" styleClass="muted"/></VBox>
+</VBox>

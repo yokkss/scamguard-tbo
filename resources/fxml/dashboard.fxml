@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?><?import javafx.scene.control.*?><?import javafx.scene.chart.*?>
+<ScrollPane xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.DashboardController" fitToWidth="true">
+ <content><VBox spacing="24" styleClass="page">
+   <VBox spacing="8"><Label text="Kenali pola, ambil jeda" styleClass="hero-title"/><Label text="Periksa indikasi pada pesan sebelum membagikan data atau melakukan pembayaran." wrapText="true" styleClass="muted"/></VBox>
+   <FlowPane fx:id="statistics" hgap="14" vgap="14"/>
+   <HBox spacing="18"><VBox spacing="14" styleClass="card" HBox.hgrow="ALWAYS"><Label text="Periksa pesan Anda" styleClass="card-title"/><Label text="Mesin automata membaca pesan karakter demi karakter dan menjelaskan indikator yang ditemukan." wrapText="true" styleClass="muted"/><Button text="Buka Message Scanner →" onAction="#scan" styleClass="primary"/></VBox></HBox>
+   <Label text="Distribusi &amp; aktivitas terakhir" styleClass="section-title"/>
+   <PieChart fx:id="distribution" prefHeight="260" animated="false" title="Risiko pada riwayat tersimpan"/>
+   <VBox fx:id="activity" spacing="12"/>
+   <Label text="Skor menunjukkan indikasi berdasarkan aturan, bukan probabilitas atau kepastian penipuan." wrapText="true" styleClass="notice"/>
+ </VBox></content>
+</ScrollPane>

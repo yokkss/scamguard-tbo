@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<BorderPane xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.MainController" styleClass="app-root">
+ <left><VBox prefWidth="236" spacing="10" styleClass="sidebar">
+   <Label text="ScamGuard" styleClass="brand"/>
+   <Label text="Periksa sebelum percaya" styleClass="muted"/>
+   <Region prefHeight="24"/><Label text="Ruang kerja" styleClass="section-label"/>
+   <VBox fx:id="navigation" spacing="4"/>
+   <Region VBox.vgrow="ALWAYS"/>
+ </VBox></left>
+ <top><HBox spacing="14" alignment="CENTER_LEFT" styleClass="topbar"><Label fx:id="pageTitle" styleClass="page-title"/><Region HBox.hgrow="ALWAYS"/><Label text="● Diproses lokal" styleClass="local-badge"/></HBox></top>
+ <center><StackPane fx:id="content"/></center>
+ <bottom><VBox><ProgressBar fx:id="busy" progress="-1" maxWidth="Infinity" prefHeight="3"/><HBox styleClass="statusbar"><Label fx:id="status" styleClass="muted"/></HBox></VBox></bottom>
+</BorderPane>

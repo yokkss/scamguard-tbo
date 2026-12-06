@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?><?import javafx.scene.control.*?>
+<VBox xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.AutomataController" spacing="12" styleClass="page">
+ <FlowPane hgap="10" vgap="8"><Label text="Kategori:"/><ComboBox fx:id="category" prefWidth="260"/></FlowPane>
+ <FlowPane hgap="8" vgap="8"><TextField fx:id="testInput" promptText="Input uji manual" prefWidth="310"/><Button text="Simulasikan" onAction="#simulate" styleClass="primary"/><Button text="Contoh diterima" onAction="#accepted"/><Button text="Contoh ditolak" onAction="#rejected"/></FlowPane>
+ <Label fx:id="verdict" wrapText="true" styleClass="indicator"/>
+ <TabPane fx:id="tabs" tabClosingPolicy="UNAVAILABLE" VBox.vgrow="ALWAYS">
+  <Tab text="Regular Expression"><TextArea fx:id="regexDetails" editable="false" wrapText="true" styleClass="mono"/></Tab>
+  <Tab text="Epsilon-NFA"><SplitPane orientation="VERTICAL" dividerPositions="0.65"><ScrollPane fx:id="nfaScroll" pannable="true"/><SplitPane dividerPositions="0.55"><TableView fx:id="nfaTable"/><TextArea fx:id="nfaDetails" editable="false" wrapText="true" styleClass="mono"/></SplitPane></SplitPane></Tab>
+  <Tab text="DFA"><SplitPane orientation="VERTICAL" dividerPositions="0.65"><ScrollPane fx:id="dfaScroll" pannable="true"/><SplitPane dividerPositions="0.55"><TableView fx:id="dfaTable"/><TextArea fx:id="dfaDetails" editable="false" wrapText="true" styleClass="mono"/></SplitPane></SplitPane></Tab>
+ </TabPane>
+ <FlowPane hgap="8" vgap="8"><Button text="Play" onAction="#play"/><Button text="Pause" onAction="#pause"/><Button text="← Previous" onAction="#previous"/><Button text="Next →" onAction="#next"/><Button text="Reset" onAction="#reset"/><Label text="Langkah/detik"/><Slider fx:id="speed" min="0.5" max="5" value="2" prefWidth="105"/><Button text="Zoom +" onAction="#zoomIn"/><Button text="Zoom −" onAction="#zoomOut"/><Button text="Fit to View" onAction="#fit"/></FlowPane>
+ <Label fx:id="stateInfo" wrapText="true" styleClass="muted"/>
+ <TextArea fx:id="transitionLog" editable="false" prefHeight="100" wrapText="true" styleClass="mono"/>
+ <Label text="Geser diagram dengan drag. Panah hijau: awal · lingkaran ganda: accepting · kuning: aktif · ␠: spasi. Input uji dinormalisasi." wrapText="true" styleClass="muted"/>
+</VBox>

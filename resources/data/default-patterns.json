@@ -1,0 +1,8 @@
+[
+  {"id":"A","name":"Penawaran hadiah","regex":"(memenangkan hadiah|undian berhadiah|klaim hadiah|hadiah tunai)","description":"Penawaran hadiah yang perlu diperiksa sumber dan konteksnya.","weight":25,"active":true},
+  {"id":"B","name":"Permintaan pembayaran","regex":"(transfer sekarang|biaya admin(istrasi)?|biaya pencairan)","description":"Desakan transfer atau biaya untuk memperoleh sesuatu.","weight":35,"active":true},
+  {"id":"C","name":"Permintaan data pribadi","regex":"(kirim kode otp|masukkan pin|kirim password|kirim kata sandi)","description":"Permintaan kredensial sensitif; jangan membagikan OTP/PIN.","weight":50,"active":true},
+  {"id":"D","name":"Tekanan waktu","regex":"(segera|kesempatan terakhir|batas waktu|sekarang juga)","description":"Tekanan untuk bertindak cepat tanpa memeriksa informasi.","weight":15,"active":true},
+  {"id":"E","name":"Ajakan membuka tautan","regex":"(klik link|klik tautan|buka link|klik untuk verifikasi)","description":"Ajakan membuka tautan yang perlu diperiksa melalui kanal resmi.","weight":20,"active":true},
+  {"id":"F","name":"Ancaman pemblokiran","regex":"(akun diblokir|rekening dibekukan|akun dinonaktifkan)","description":"Ancaman penghentian layanan untuk mendorong tindakan.","weight":30,"active":true}
+]

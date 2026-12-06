@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?><?import javafx.scene.control.*?>
+<VBox xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.HistoryController" spacing="18" styleClass="page">
+ <Label text="Riwayat tetap di perangkat Anda" styleClass="hero-title"/>
+ <Label text="Isi pesan hanya tersedia untuk analisis yang Anda izinkan penyimpanannya. Riwayat lama mempertahankan skor dan kategori pada waktu analisis." wrapText="true" styleClass="muted"/>
+ <FlowPane hgap="10" vgap="8"><ComboBox fx:id="filter" prefWidth="190"/><Button text="Detail Riwayat" onAction="#detail"/><Button text="Delete Selected" onAction="#delete"/><Button text="Clear All History" onAction="#clear"/><Button text="Export CSV" onAction="#export"/></FlowPane>
+ <TableView fx:id="history" VBox.vgrow="ALWAYS"/>
+ <Label fx:id="storagePath" wrapText="true" styleClass="muted"/>
+</VBox>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?><?import javafx.scene.control.*?><?import javafx.scene.text.*?>
+<ScrollPane xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.ScannerController" fitToWidth="true"><content><VBox spacing="20" styleClass="page">
+ <VBox spacing="8"><Label text="Periksa sebelum membalas" styleClass="hero-title"/><Label text="Tempel pesan dari WhatsApp, SMS, email, atau media sosial. Semua analisis berlangsung di komputer Anda." wrapText="true" styleClass="muted"/></VBox>
+ <VBox spacing="14" styleClass="card"><HBox alignment="CENTER_LEFT"><Label text="Pesan yang ingin diperiksa" styleClass="card-title"/><Region HBox.hgrow="ALWAYS"/><Label fx:id="counter" text="0 / 10000 karakter" styleClass="muted"/></HBox>
+  <TextArea fx:id="message" promptText="Tempel atau ketik pesan di sini…" wrapText="true" prefRowCount="6"/>
+  <FlowPane hgap="10" vgap="10"><Button text="Analisis Pesan" onAction="#analyze" styleClass="primary"/><Button text="Paste dari Clipboard" onAction="#paste"/><Button text="Gunakan Contoh" onAction="#example"/><Button text="Reset" onAction="#reset"/></FlowPane>
+  <CheckBox fx:id="saveMessage" text="Izinkan penyimpanan isi pesan ini di riwayat lokal"/>
+  <Label text="Default: hanya waktu, skor, tingkat risiko, dan kategori disimpan. Indeks hasil memakai UTF-16 [awal, akhir)." wrapText="true" styleClass="muted"/>
+ </VBox>
+ <VBox fx:id="results" spacing="18" visible="false" managed="false">
+  <HBox spacing="18"><VBox spacing="10" styleClass="card" minWidth="230"><Label text="Skor heuristik" styleClass="muted"/><Label fx:id="score" styleClass="score"/><Label fx:id="riskLevel" styleClass="card-title"/><ProgressBar fx:id="riskBar" maxWidth="Infinity"/></VBox><VBox spacing="10" styleClass="card" HBox.hgrow="ALWAYS"><Label text="Indikator &amp; kontribusi" styleClass="card-title"/><VBox fx:id="indicators" spacing="8"/></VBox></HBox>
+  <VBox spacing="14" styleClass="card"><Label text="Bagian pesan yang terdeteksi" styleClass="card-title"/><TextFlow fx:id="highlighted" lineSpacing="5"/><TableView fx:id="matches" prefHeight="210"/><Button text="Lihat proses automata →" onAction="#visualize"/></VBox>
+  <VBox spacing="10" styleClass="card"><Label text="Langkah aman berikutnya" styleClass="card-title"/><Label fx:id="advice" wrapText="true" styleClass="muted"/></VBox>
+  <Label text="Hasil hanya menunjukkan indikasi pola. Skor ini bukan probabilitas dan tidak memastikan suatu pesan adalah penipuan." wrapText="true" styleClass="notice"/>
+ </VBox>
+</VBox></content></ScrollPane>
